@@ -314,6 +314,7 @@
   </div>
 
   <script src="mock_data.js?v=3"></script>
+  <script src="repeated_data.js?v=1"></script>
   <script>
     const LETTERS = ["A", "B", "C", "D"];
     let currentTestIdx = 0;
@@ -353,20 +354,38 @@
       document.getElementById("timerBadge").textContent = `समय: ${m}:${s}`;
     }
 
+    function getAllTests() {
+      const rep = window.REPEATED_QUESTIONS || [];
+      if (rep.length > 0) {
+        return [
+          ...window.MOCK_TESTS,
+          {
+            id: 11,
+            title: "बार-बार पूछे गए प्रश्न",
+            sub: `${rep.length} प्रश्न | तिथियों सहित`,
+            total: rep.length,
+            questions: rep,
+          },
+        ];
+      }
+      return window.MOCK_TESTS;
+    }
+
     function renderMockGrid() {
       const grid = document.getElementById("mockGrid");
       grid.innerHTML = "";
-      window.MOCK_TESTS.forEach((t, idx) => {
+      getAllTests().forEach((t, idx) => {
         const btn = document.createElement("button");
         btn.className = "mock-btn" + (idx === currentTestIdx ? " active" : "");
         btn.onclick = () => selectTest(idx);
-        btn.innerHTML = `<div class="m-title">${t.title}</div><div class="m-sub">${t.total} प्रश्न | 120 अंक</div>`;
+        const sub = t.sub || `${t.total} प्रश्न | 120 अंक`;
+        btn.innerHTML = `<div class="m-title">${t.title}</div><div class="m-sub">${sub}</div>`;
         grid.appendChild(btn);
       });
     }
 
     function renderSubjectTabs() {
-      const test = window.MOCK_TESTS[currentTestIdx];
+      const test = getAllTests()[currentTestIdx];
       const subjects = [];
       const firstIdx = {};
       test.questions.forEach((q, idx) => {
@@ -391,7 +410,7 @@
     }
 
     function updateStats() {
-      const test = window.MOCK_TESTS[currentTestIdx];
+      const test = getAllTests()[currentTestIdx];
       let ok = 0, bad = 0;
       test.questions.forEach((q, idx) => {
         const key = `${currentTestIdx}_${idx}`;
@@ -410,7 +429,7 @@
     }
 
     function renderQuestion() {
-      const test = window.MOCK_TESTS[currentTestIdx];
+      const test = getAllTests()[currentTestIdx];
       const q = test.questions[currentQIdx];
       const key = `${currentTestIdx}_${currentQIdx}`;
       const chosen = key in answersState ? answersState[key] : null;
@@ -481,7 +500,7 @@
     }
 
     function nextQuestion() {
-      const test = window.MOCK_TESTS[currentTestIdx];
+      const test = getAllTests()[currentTestIdx];
       if (currentQIdx < test.total - 1) {
         currentQIdx++;
         renderQuestion();
@@ -489,7 +508,7 @@
     }
 
     function resetCurrentTest() {
-      const test = window.MOCK_TESTS[currentTestIdx];
+      const test = getAllTests()[currentTestIdx];
       test.questions.forEach((_, idx) => {
         delete answersState[`${currentTestIdx}_${idx}`];
       });
