@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिहार डी.एल.एड. प्रवेश परीक्षा — 10 फ्लैशकार्ड मॉक टेस्ट</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+      --amber-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .mock-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .mock-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .mock-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+    }
+    .mock-btn .m-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .mock-btn .m-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+    }
+    .badge.ok { background: var(--green-bg); color: var(--green-text); }
+    .badge.bad { background: var(--red-bg); color: var(--red-text); }
+    .badge.timer { background: var(--amber-bg); color: #78350f; }
+
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: #0f172a;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      transition: all 0.12s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+    .opt-icon {
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .explanation {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border-left: 5px solid var(--green-border);
+      display: none;
+    }
+    .explanation.show { display: block; animation: fadeIn 0.2s ease; }
+    .explanation h4 { margin: 0 0 6px; color: var(--green-text); font-size: 1rem; }
+    .explanation p { margin: 0; font-size: 0.95rem; color: #1e293b; }
+
+    .nav-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>बिहार डी.एल.एड. प्रवेश परीक्षा — 10 फ्लैशकार्ड मॉक टेस्ट</h1>
+        <p>पिछले वर्षों (2024–2026) के आधिकारिक प्रश्नों पर आधारित | एक-एक प्रश्न, तुरंत सही/गलत पहचान व हिंदी व्याख्या</p>
+      </div>
+      <button class="btn" onclick="resetCurrentTest()" style="color:#1e3a8a;">वर्तमान टेस्ट रीसेट करें</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="mock-grid" id="mockGrid"></div>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span class="badge" id="testLabel">मॉक टेस्ट 1</span>
+        <span class="badge ok" id="scoreOk">✓ सही: 0</span>
+        <span class="badge bad" id="scoreBad">✗ गलत: 0</span>
+        <span class="badge" id="scoreRem">शेष: 120</span>
+      </div>
+      <span class="badge timer" id="timerBadge">समय: 150:00</span>
+    </div>
+
+    <div class="subject-tabs" id="subjectTabs"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="flashcard" id="flashcard">
+      <div class="q-meta">
+        <span class="q-num" id="qNum">प्रश्न 1 / 120</span>
+        <span id="qTopic">विषय: सामान्य हिंदी</span>
+        <span id="qSource">स्रोत: -</span>
+      </div>
+      <p class="q-text" id="qText">लोड हो रहा है...</p>
+      <div class="options" id="optionsBox"></div>
+      <div class="explanation" id="explanationBox">
+        <h4>व्याख्या:</h4>
+        <p id="explanationText"></p>
+      </div>
+      <div class="nav-row">
+        <button class="btn" id="prevBtn" onclick="prevQuestion()">← पिछला प्रश्न</button>
+        <button class="btn primary" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mock_data.js"></script>
+  <script>
+    const LETTERS = ["A", "B", "C", "D"];
+    let currentTestIdx = 0;
+    let currentQIdx = 0;
+    let answersState = {}; // key: `${testIdx}_${qIdx}` -> chosenIdx
+    let secondsLeft = 150 * 60;
+    let timerId = null;
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem("deled_mock_state_v1");
+        if (raw) answersState = JSON.parse(raw);
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("deled_mock_state_v1", JSON.stringify(answersState));
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      secondsLeft = 150 * 60;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerBadge").textContent = `समय: ${m}:${s}`;
+    }
+
+    function renderMockGrid() {
+      const grid = document.getElementById("mockGrid");
+      grid.innerHTML = "";
+      window.MOCK_TESTS.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "mock-btn" + (idx === currentTestIdx ? " active" : "");
+        btn.onclick = () => selectTest(idx);
+        btn.innerHTML = `<div class="m-title">${t.title}</div><div class="m-sub">${t.total} प्रश्न | 120 अंक</div>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSubjectTabs() {
+      const test = window.MOCK_TESTS[currentTestIdx];
+      const subjects = [];
+      const firstIdx = {};
+      test.questions.forEach((q, idx) => {
+        if (!(q.subject in firstIdx)) {
+          firstIdx[q.subject] = idx;
+          subjects.push(q.subject);
+        }
+      });
+      const curSubj = test.questions[currentQIdx].subject;
+      const box = document.getElementById("subjectTabs");
+      box.innerHTML = "";
+      subjects.forEach(s => {
+        const b = document.createElement("button");
+        b.className = "sub-tab" + (s === curSubj ? " active" : "");
+        b.textContent = s;
+        b.onclick = () => {
+          currentQIdx = firstIdx[s];
+          renderQuestion();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function updateStats() {
+      const test = window.MOCK_TESTS[currentTestIdx];
+      let ok = 0, bad = 0;
+      test.questions.forEach((q, idx) => {
+        const key = `${currentTestIdx}_${idx}`;
+        if (key in answersState) {
+          if (answersState[key] === q.answer) ok++;
+          else bad++;
+        }
+      });
+      const rem = test.total - ok - bad;
+      document.getElementById("testLabel").textContent = test.title;
+      document.getElementById("scoreOk").textContent = `✓ सही: ${ok}`;
+      document.getElementById("scoreBad").textContent = `✗ गलत: ${bad}`;
+      document.getElementById("scoreRem").textContent = `शेष: ${rem}`;
+      const pct = Math.round(((currentQIdx + 1) / test.total) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    function renderQuestion() {
+      const test = window.MOCK_TESTS[currentTestIdx];
+      const q = test.questions[currentQIdx];
+      const key = `${currentTestIdx}_${currentQIdx}`;
+      const chosen = key in answersState ? answersState[key] : null;
+
+      document.getElementById("qNum").textContent = `प्रश्न ${currentQIdx + 1} / ${test.total}`;
+      document.getElementById("qTopic").textContent = `${q.subject} • ${q.topic}`;
+      document.getElementById("qSource").textContent = `स्रोत: ${q.source}`;
+      document.getElementById("qText").textContent = q.q;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = "";
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        let icon = "";
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (i === q.answer) {
+            btn.classList.add("correct");
+            icon = "✓";
+          } else if (i === chosen) {
+            btn.classList.add("wrong");
+            icon = "✗";
+          }
+        } else {
+          btn.onclick = () => chooseOption(i);
+        }
+        btn.innerHTML = `<span><strong>${LETTERS[i]}.</strong> ${optText}</span><span class="opt-icon">${icon}</span>`;
+        optBox.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      const expText = document.getElementById("explanationText");
+      if (chosen !== null) {
+        expText.innerHTML = q.explanation.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        expBox.classList.add("show");
+      } else {
+        expBox.classList.remove("show");
+      }
+
+      document.getElementById("prevBtn").disabled = currentQIdx === 0;
+      document.getElementById("nextBtn").disabled = currentQIdx === test.total - 1;
+
+      renderSubjectTabs();
+      updateStats();
+    }
+
+    function chooseOption(idx) {
+      const key = `${currentTestIdx}_${currentQIdx}`;
+      answersState[key] = idx;
+      saveState();
+      renderQuestion();
+    }
+
+    function selectTest(idx) {
+      currentTestIdx = idx;
+      currentQIdx = 0;
+      renderMockGrid();
+      startTimer();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQIdx > 0) {
+        currentQIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const test = window.MOCK_TESTS[currentTestIdx];
+      if (currentQIdx < test.total - 1) {
+        currentQIdx++;
+        renderQuestion();
+      }
+    }
+
+    function resetCurrentTest() {
+      const test = window.MOCK_TESTS[currentTestIdx];
+      test.questions.forEach((_, idx) => {
+        delete answersState[`${currentTestIdx}_${idx}`];
+      });
+      saveState();
+      currentQIdx = 0;
+      startTimer();
+      renderQuestion();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextQuestion();
+      if (e.key === "ArrowLeft") prevQuestion();
+    });
+
+    loadSaved();
+    renderMockGrid();
+    startTimer();
+    renderQuestion();
+  </script>
+</body>
+</html>
